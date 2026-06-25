@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.O. Francis Publishing — Writer & Content Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:     #0f0f0f;
+      --paper:   #f7f5f0;
+      --mist:    #e8e4dc;
+      --accent:  #2d6a4f;
+      --accent2: #40916c;
+      --gold:    #b5843a;
+      --mid:     #6b7280;
+      --white:   #ffffff;
+      --display: 'Syne', sans-serif;
+      --body:    'Inter', sans-serif;
+      --r:       12px;
+      --gap:     clamp(2rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2rem;
+      background: rgba(247,245,240,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--mist);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 30%, rgba(45,106,79,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(181,132,58,0.08) 0%, transparent 70%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 820px; text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(45,106,79,0.1);
+      border: 1px solid rgba(45,106,79,0.2);
+      border-radius: 999px;
+      padding: 0.35rem 1rem; margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .gradient-word {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: var(--mid);
+      max-width: 540px; margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--r);
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      box-shadow: 0 4px 18px rgba(45,106,79,0.30);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 24px rgba(45,106,79,0.42); }
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--mist);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Section ── */
+    section { padding: var(--gap) 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .divider { height: 1px; background: var(--mist); margin: 0 2rem; }
+
+    /* ── About ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem; align-items: center;
+    }
+    .about-photo {
+      width: 100%; aspect-ratio: 4/5;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45,106,79,0.12), rgba(181,132,58,0.10));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 4.5rem;
+      border: 2px dashed var(--mist);
+      color: var(--mid);
+      gap: 0.5rem;
+    }
+    .about-photo p {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--mid);
+    }
+    .about-text p {
+      color: var(--mid); margin-bottom: 1rem; font-size: 0.97rem;
+    }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .skill-chip {
+      font-size: 0.78rem; font-weight: 500;
+      padding: 0.3rem 0.85rem;
+      background: rgba(45,106,79,0.08);
+      color: var(--accent);
+      border-radius: 999px;
+      border: 1px solid rgba(45,106,79,0.15);
+    }
+
+    /* ── Content / Projects ── */
+    #projects { background: var(--paper); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 2rem;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--mist);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+    }
+    .card-thumb {
+      height: 150px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem;
+    }
+    .card-thumb.c1 { background: linear-gradient(135deg, #d8f3dc, #b7e4c7); }
+    .card-thumb.c2 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .card-thumb.c3 { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .card-body h3 {
+      font-family: var(--display);
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .card-body p { font-size: 0.84rem; color: var(--mid); margin-bottom: 1rem; }
+    .card-link {
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--accent); text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* ── Quote strip ── */
+    .quote-strip {
+      background: var(--accent);
+      color: var(--white);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 700;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+    .quote-strip cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    /* ── Contact ── */
+    #contact { background: var(--ink); color: var(--white); }
+    #contact h2 { color: var(--white); }
+    #contact .section-label { color: var(--gold); }
+    .contact-sub {
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2rem; max-width: 440px;
+    }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--r);
+      font-size: 0.85rem; font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-link:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Fade in ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="nav-logo" href="#">E.O. <span>Francis</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">My Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <span class="hero-tag">Writer · Content Creator · Publisher</span>
+      <h1>Hi, I'm <span class="gradient-word">E.O. Francis</span></h1>
+      <p class="hero-sub">
+        A writer and content creator with years of experience crafting articles, guides, and lifestyle content that helps people grow — personally and professionally.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">See my work</a>
+        <a class="btn btn-ghost" href="https://www.eofrancispublishing.com" target="_blank">Visit my website</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid fade-up">
+        <div class="about-photo" aria-label="Photo placeholder">
+          ✍️
+          <p>E.O. Francis</p>
+        </div>
+        <div class="about-text">
+          <p class="section-label">About me</p>
+          <h2>Who I am</h2>
+          <p>
+            I'm a writer, content creator, and the author behind <strong>E.O. Francis Publishing</strong> — a platform dedicated to self-improvement, lifestyle wellness, and career growth.
+          </p>
+          <p>
+            With years of experience in content crafting, I write practical, honest articles that help people build confidence, overcome challenges, and create the lives and careers they deserve.
+          </p>
+          <p>
+            My work covers topics like overcoming shyness, workplace confidence, productivity, mental wellness, and personal development — all grounded in real-world experience and actionable steps.
+          </p>
+          <div class="skills-list">
+            <span class="skill-chip">Content Writing</span>
+            <span class="skill-chip">Self-Improvement</span>
+            <span class="skill-chip">Lifestyle & Wellness</span>
+            <span class="skill-chip">Career Development</span>
+            <span class="skill-chip">PDF Guides</span>
+            <span class="skill-chip">Blogging</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote strip -->
+  <div class="quote-strip">
+    <blockquote>
+      "The moment you stop letting shyness dictate your choices, you open doors to recognition, growth, and freedom."
+      <cite>— E.O. Francis</cite>
+    </blockquote>
+  </div>
+
+  <!-- My Work -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label fade-up">What I create</p>
+      <h2 class="fade-up">My Work</h2>
+      <div class="projects-grid">
+
+        <div class="project-card fade-up">
+          <div class="card-thumb c1">📝</div>
+          <div class="card-body">
+            <h3>Lifestyle & Wellness Blog</h3>
+            <p>In-depth articles on mindset, mental wellness, productivity, and daily habits for a better life — all published on my website.</p>
+            <a class="card-link" href="https://www.eofrancispublishing.com/blog-lifestyle-and-wellness" target="_blank">Read the blog →</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up">
+          <div class="card-thumb c2">📖</div>
+          <div class="card-body">
+            <h3>Published PDF Guides</h3>
+            <p>Practical, downloadable guides covering career confidence, self-improvement, and personal development — available in my online store.</p>
+            <a class="card-link" href="https://www.eofrancispublishing.com/online-store" target="_blank">Browse the store →</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up">
+          <div class="card-thumb c3">💡</div>
+          <div class="card-body">
+            <h3>Medium Articles</h3>
+            <p>Long-form articles on career growth, overcoming shyness, and workplace confidence — reaching readers worldwide on Medium.</p>
+            <a class="card-link" href="https://eofrancispublishing.medium.com" target="_blank">Read on Medium →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label fade-up">Let's connect</p>
+      <h2 class="fade-up">Get in touch</h2>
+      <p class="contact-sub fade-up">
+        Interested in my work, a collaboration, or just want to say hello? I'd love to hear from you.
+      </p>
+      <div class="contact-links fade-up">
+        <a class="contact-link" href="https://www.eofrancispublishing.com" target="_blank">🌐 My Website</a>
+        <a class="contact-link" href="https://eofrancispublishing.medium.com" target="_blank">📰 Medium</a>
+        <a class="contact-link" href="https://www.pinterest.com/eofrancispublishing" target="_blank">📌 Pinterest</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 E.O. Francis Publishing — Writer &amp; Content Creator
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      }),
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
